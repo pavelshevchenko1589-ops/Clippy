@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Налаштування</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>AI Асистент</h1>
+
+        <!-- API Keys Section -->
+        <div class="section">
+            <h2 style="font-size: 16px; margin-top:0;">API Ключі та Налаштування</h2>
+            <div class="form-group">
+                <label for="google-client-id">Google OAuth Client ID (для Gmail)</label>
+                <input type="text" id="google-client-id" placeholder="...apps.googleusercontent.com">
+                <small style="color:#666; font-size:11px;">Redirect URI: <code id="redirect-uri-display"
+                        style="user-select:all">...</code></small>
+            </div>
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+            <div class="form-group">
+                <input type="password" id="openai-key" placeholder="OpenAI Key (sk-...)">
+            </div>
+            <div class="form-group">
+                <input type="password" id="google-key" placeholder="Gemini Key">
+            </div>
+            <div class="form-group">
+                <input type="password" id="anthropic-key" placeholder="Claude Key">
+            </div>
+            <button id="save-keys" class="btn primary small" style="width:100%">Зберегти ключі</button>
+        </div>
+
+        <!-- Agents Section -->
+        <h2 style="font-size: 16px; margin-left: 5px;">Мої Агенти</h2>
+        <div id="agents-list" class="agents-grid">
+            <!-- Agents will be rendered here via JS -->
+        </div>
+
+    </div>
+
+    <!-- Modal for Edit/Create -->
+    <div id="agent-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Створити Агента</h2>
+                <button class="close-modal" id="close-modal">×</button>
+            </div>
+
+            <div class="agent-editor">
+                <input type="hidden" id="agent-id">
+                <div class="form-group">
+                    <label>Ім'я</label>
+                    <input type="text" id="agent-name" placeholder="Ім'я">
+                </div>
+
+                <div class="form-group">
+                    <label>Модель</label>
+                    <select id="agent-model">
+                        <option value="gpt-4o">GPT-4o</option>
+                        <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                        <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+                        <option value="claude-3-5-sonnet">Claude 3.5 Sonnet</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Аватар</label>
+                    <select id="agent-avatar-type">
+                        <option value="default">Default</option>
+                        <option value="url">URL</option>
+                        <option value="file">File</option>
+                    </select>
+
+                    <div id="avatar-url-input" class="hidden mt-2">
+                        <input type="text" id="avatar-url" placeholder="https://...">
+                    </div>
+                    <div id="avatar-file-input" class="hidden mt-2">
+                        <input type="file" id="avatar-file" accept="image/*">
+                    </div>
+                    <div class="avatar-preview" id="avatar-preview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Інструкції</label>
+                    <textarea id="agent-instructions" rows="3" placeholder="Ти корисний помічник..."></textarea>
+                </div>
+
+                <div class="actions" style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button id="cancel-edit" class="btn secondary">Скасувати</button>
+                    <button id="save-agent" class="btn primary">Зберегти</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>
